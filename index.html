@@ -416,4 +416,46 @@ footer.site{color:#8b949e;text-align:center;padding:28px 10px 6px;font-size:14px
   })();
 })();
 </script>
+
+<!-- WOW-SIGNATURE-01 explode-cubes + live-terminal -->
+<style>html,body{overflow-x:clip}.wow-glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}@media(pointer:coarse){.wow-glow{display:none}}@keyframes wowIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.wow-in{animation:wowIn .7s cubic-bezier(.2,.8,.2,1) both}.wow-in2{animation-delay:.12s}.wow-in3{animation-delay:.24s}@media(prefers-reduced-motion:reduce){.wow-in{animation:none}.wow-glow{display:none}}.scene{position:relative;cursor:pointer}.wow-burst{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.wow-term{margin-top:18px;border-top:1px dashed #30363d;padding-top:14px}.wow-out{white-space:pre-wrap;word-break:break-word;min-height:24px;color:#7ee787}
+.wow-form{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin-top:10px}.wow-form label{display:flex;align-items:center;color:#58a6ff;font-weight:700}
+.wow-form input{flex:1 1 160px;min-width:0;min-height:48px;font:16px ui-monospace,monospace;background:#010409;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:10px 12px}
+.wow-form button,.wow-chip{min-height:48px;padding:10px 16px;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#e6edf3;font:inherit;cursor:pointer}
+.wow-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wow-chip{color:#7ee787}</style>
+<script>(function(){'use strict';var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer:fine)').matches;
+function glow(c){if(RM||!FINE)return;var g=document.createElement('div');g.className='wow-glow';g.style.background='radial-gradient(circle,'+c+' 0%,transparent 65%)';document.body.appendChild(g);addEventListener('pointermove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';g.style.opacity='1'},{passive:true});}
+function magnetic(sel){if(RM||!FINE)return;document.querySelectorAll(sel).forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*10+'px,'+((e.clientY-r.top)/r.height-.5)*8+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});}
+function entrance(sel){document.querySelectorAll(sel).forEach(function(el,i){el.classList.add('wow-in');if(i===1)el.classList.add('wow-in2');if(i>1)el.classList.add('wow-in3')});}
+glow('rgba(88,166,255,.20)');magnetic('.btn');entrance('.editor .body>*');
+var scene=document.querySelector('.scene'),cv=document.getElementById('scene3d');
+if(scene&&cv){var cap=scene.querySelector('figcaption');if(cap)cap.insertAdjacentHTML('beforeend','<span>· tap scene: cubes explode</span>');
+var ov=document.createElement('canvas');ov.className='wow-burst';ov.setAttribute('aria-hidden','true');scene.appendChild(ov);
+var glyphs=['{}','</>','fn','=>','npm','git','[]','&&'],cols=['#58a6ff','#7ee787','#d2a8ff','#ffa657'],raf=0;
+function explode(x,y){if(RM)return;var r=scene.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);ov.width=r.width*d;ov.height=r.height*d;var c=ov.getContext('2d');c.scale(d,d);
+var ps=glyphs.concat(glyphs).map(function(g,i){var a=i/16*Math.PI*2;return{g:g,x:x,y:y,tx:x+Math.cos(a)*(70+Math.random()*110),ty:y+Math.sin(a)*(50+Math.random()*80),col:cols[i%4]}});
+var t0=performance.now();cancelAnimationFrame(raf);
+(function fr(t){var k=Math.min((t-t0)/1400,1),e=k<.45?k/.45:1-(k-.45)/.55;e=e*e*(3-2*e);c.clearRect(0,0,r.width,r.height);c.font='700 17px ui-monospace,monospace';c.textAlign='center';
+ps.forEach(function(p){c.fillStyle=p.col;c.globalAlpha=.25+.75*e;c.fillText(p.g,p.x+(p.tx-p.x)*e,p.y+(p.ty-p.y)*e)});c.globalAlpha=1;
+if(k<1&&!document.hidden)raf=requestAnimationFrame(fr);else c.clearRect(0,0,r.width,r.height)})(t0);}
+scene.addEventListener('click',function(e){var r=scene.getBoundingClientRect();explode(e.clientX-r.left,e.clientY-r.top)});
+document.addEventListener('visibilitychange',function(){if(document.hidden)cancelAnimationFrame(raf)});}
+var term=document.querySelector('.term');
+if(term){var box=document.createElement('div');box.className='wow-term';
+box.innerHTML='<p class="line"><span class="cm"># live terminal — type a command, it really answers (demo)</span></p><div class="wow-out" aria-live="polite">try: help</div><form class="wow-form"><label for="wowCmd">arif@dhaka:~$</label><input id="wowCmd" autocomplete="off" autocapitalize="none" placeholder="help / work / contact" aria-label="Terminal command"><button type="submit">Run ↵</button></form><div class="wow-chips"><button type="button" class="wow-chip" data-c="help">help</button><button type="button" class="wow-chip" data-c="work">work</button><button type="button" class="wow-chip" data-c="contact">contact</button><button type="button" class="wow-chip" data-c="hire">hire</button></div>';
+term.appendChild(box);var out=box.querySelector('.wow-out'),inp=box.querySelector('input');
+function go(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth'})}
+function run(raw){var c=(raw||'').trim().toLowerCase().replace(/^\$\s*/,'');if(!c)return;
+var map={help:'commands: work · projects · skills · contact · hire · whoami · clear',whoami:'Arif Rahman — full-stack developer, Dhaka (fictional demo person).',
+work:'opening projects.json ↓ (demo repos)',projects:'opening projects.json ↓ (demo repos)',skills:'opening package.json ↓ — no mystery stack.',
+contact:'WhatsApp placeholder — add a real number before publishing. Scrolling to terminal ↑',hire:'status: available for demo projects — reply within 1 working day* (demo claim).'};
+if(c==='clear'){out.textContent='';return}
+out.textContent='$ '+c+'\n'+(map[c]||('command not found: '+c+' — type help'));
+if(c==='work'||c==='projects')setTimeout(function(){go('projects')},350);
+if(c==='skills')setTimeout(function(){go('skills')},350);
+if(c==='contact')setTimeout(function(){go('contact')},350);}
+box.querySelector('form').addEventListener('submit',function(e){e.preventDefault();run(inp.value);inp.value=''});
+box.querySelectorAll('.wow-chip').forEach(function(b){b.addEventListener('click',function(){run(b.dataset.c)})});}
+})();</script>
 </body></html>

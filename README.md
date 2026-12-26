@@ -50,3 +50,6 @@ no external fonts/images — CSS/SVG/canvas only.
 ## Run / check
 Open `index.html` in any browser. Check phone width first, then desktop.
 JS verified with `node --check` on the extracted script.
+
+## Signature wow moment (masterpiece pass)
+Tap/click the 3D scene: code glyphs (`{} </> fn => npm git`) explode outward then reassemble. The contact terminal is live — type `help`, `work`, `contact`, `hire`, `skills`, `whoami` or `clear` (or tap the chips) and it answers/scrolls. Magnetic buttons + cursor glow on fine pointers; entrance choreography <1s; reduced-motion disables burst/glow/magnetic.
